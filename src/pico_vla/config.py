@@ -2,7 +2,7 @@ from pathlib import Path
 import os
 
 # --- FILE SYSTEM PATHS ---
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 MANUAL_DATA_DIR = ROOT / 'manual_dataset'
 EXPERT_DATA_DIR = ROOT / 'expert_dataset'
 ACTIVE_DATA_DIR = EXPERT_DATA_DIR

@@ -26,4 +26,4 @@ dev = [
 package = true
 
 [tool.setuptools.packages.find]
-include = ["pico_vla*"]
+where = ["src"]
