@@ -5,14 +5,14 @@ import sys
 import time
 import torch
 # internal imports
-from pico_vla.config import WINDOW_SZ
+from pico_vla.config import WINDOW_SZ, DEFAULT_CHECKPOINT_PATH
 from pico_vla.dataset import PicoVLADataset, LANGUAGE_INSTRUCTION
 from pico_vla.environment import PicoVLASimulator
 from pico_vla.model import PicoVLAModel
 from pico_vla.robot_position import ACTION_SPACE
 
 MAX_STEPS = 30
-MODEL_WEIGHTS_FILE = 'picovla_checkpoint.pt'
+MODEL_WEIGHTS_FILE = DEFAULT_CHECKPOINT_PATH
 # various sleep times
 INTER_STEP_CLOCK_TICK = 60
 INTER_STEP_SLEEP_TIME = 0.3

@@ -4,13 +4,14 @@ from torch.utils.data import DataLoader
 import torch
 import torch.nn as nn
 # internal imports
+from pico_vla.config import CHECKPOINTS_DIR, DEFAULT_CHECKPOINT_PATH
 from pico_vla.dataset import PicoVLADataset
 from pico_vla.model import PicoVLAModel
 
 BATCH_SZ = 4
 DEFAULT_LR = 1e-4
 EPOCHS = 5
-WEIGHTS_FILE = 'picovla_checkpoint.pt'
+WEIGHTS_FILE = DEFAULT_CHECKPOINT_PATH
 
 
 def train_picovla(epochs=EPOCHS, batch_sz=BATCH_SZ, lr=DEFAULT_LR):

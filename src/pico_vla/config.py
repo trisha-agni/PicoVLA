@@ -3,12 +3,16 @@ import os
 
 # --- FILE SYSTEM PATHS ---
 ROOT = Path(__file__).resolve().parents[2]
-MANUAL_DATA_DIR = ROOT / 'manual_dataset'
-EXPERT_DATA_DIR = ROOT / 'expert_dataset'
+DATA_DIR = ROOT / 'data'
+MANUAL_DATA_DIR = DATA_DIR / 'manual'
+EXPERT_DATA_DIR = DATA_DIR / 'expert'
 ACTIVE_DATA_DIR = EXPERT_DATA_DIR
 IMAGES_DIR = ACTIVE_DATA_DIR / 'images'
 MANIFEST_FILE = 'manifest.json'
 MANIFEST_PATH = os.path.join(ACTIVE_DATA_DIR, MANIFEST_FILE)
+
+CHECKPOINTS_DIR = ROOT / 'checkpoints'
+DEFAULT_CHECKPOINT_PATH = CHECKPOINTS_DIR / 'picovla_checkpoint.pt'
 
 # --- ENVIRONMENT PARAMETERS ---
 GRID_SZ = 10
