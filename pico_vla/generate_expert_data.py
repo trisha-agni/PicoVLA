@@ -2,10 +2,10 @@
 import pygame
 import random
 # internal imports
-from nano_vla.config import WINDOW_SZ, GRID_SZ
-from nano_vla.dataset import save_dataset_step, get_next_step_index
-from nano_vla.environment import NanoVLASimulator
-from nano_vla.robot_position import RobotPosition, ACTION_SPACE
+from pico_vla.config import WINDOW_SZ, GRID_SZ
+from pico_vla.dataset import save_dataset_step, get_next_step_index
+from pico_vla.environment import PicoVLASimulator
+from pico_vla.robot_position import RobotPosition, ACTION_SPACE
 
 MAX_STEPS = 25
 NUM_EPISODES = 50
@@ -70,9 +70,9 @@ def generate_synthetic_data(num_episodes=NUM_EPISODES):
     """
     pygame.init()
     screen = pygame.display.set_mode((WINDOW_SZ, WINDOW_SZ))
-    pygame.display.set_caption("NanoVLA Synthetic Expert Factory")
+    pygame.display.set_caption("PicoVLA Synthetic Expert Factory")
 
-    sim = NanoVLASimulator()
+    sim = PicoVLASimulator()
     step_counter = get_next_step_index()
     print(f'Synthetic generation engine booted. Resuming at index: {step_counter}')
 

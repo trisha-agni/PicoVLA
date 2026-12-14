@@ -7,7 +7,7 @@ import json
 import os
 import torch
 # internal imports
-from nano_vla.config import ACTIVE_DATA_DIR, MANIFEST_PATH, IMAGES_DIR, DEFAULT_MODEL_ID
+from pico_vla.config import ACTIVE_DATA_DIR, MANIFEST_PATH, IMAGES_DIR, DEFAULT_MODEL_ID
 
 LANGUAGE_INSTRUCTION = "Navigate to the red target box avoiding obstacles"
 MAX_TOKEN_LENGTH = 32
@@ -66,7 +66,7 @@ def save_dataset_step(screen, step_num, action_data, robot_pos):
     print(f'recorded step {step_num:04d} | action taken: {action_data['text']}')
 
 
-class NanoVLADataset(Dataset):
+class PicoVLADataset(Dataset):
     def __init__(self):
         """Loads the manifest metadata and prepares the vision/language processors."""
         self.samples = self._load_manifest()
@@ -144,7 +144,7 @@ class NanoVLADataset(Dataset):
 if __name__ == "__main__":
     # test your pipeline on your newly recorded dataset folder
     try:
-        dataset = NanoVLADataset()
+        dataset = PicoVLADataset()
         print("📊 Dataset verification successful!")
         print(f"Total recorded samples found: {len(dataset)}")
 

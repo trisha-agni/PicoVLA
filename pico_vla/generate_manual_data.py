@@ -2,19 +2,19 @@
 import sys
 import pygame
 # internal imports
-from nano_vla.config import WINDOW_SZ
-from nano_vla.dataset import save_dataset_step, get_next_step_index
-from nano_vla.environment import NanoVLASimulator
+from pico_vla.config import WINDOW_SZ
+from pico_vla.dataset import save_dataset_step, get_next_step_index
+from pico_vla.environment import PicoVLASimulator
 
 
 def main():
     # initialize pygame and create the screen
     pygame.init()
     screen = pygame.display.set_mode((WINDOW_SZ, WINDOW_SZ))
-    pygame.display.set_caption("NanoVLA Data Collection Sandbox")
+    pygame.display.set_caption("PicoVLA Data Collection Sandbox")
 
     # initialize the simulator
-    sim = NanoVLASimulator()
+    sim = PicoVLASimulator()
     step_counter = 0
     clock = pygame.time.Clock()
     step_counter = get_next_step_index()

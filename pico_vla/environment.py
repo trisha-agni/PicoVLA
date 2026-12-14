@@ -1,8 +1,8 @@
 # external imports
 import pygame
 # internal imports
-from nano_vla.config import WINDOW_SZ, GRID_SZ
-from nano_vla.robot_position import RobotPosition
+from pico_vla.config import WINDOW_SZ, GRID_SZ
+from pico_vla.robot_position import RobotPosition
 
 # define window dimensions
 CELL_SZ = WINDOW_SZ // GRID_SZ
@@ -15,7 +15,7 @@ COLOR_TARGET = (250, 50, 50)      # red
 COLOR_OBSTACLE = (100, 100, 100)  # dark grey wallss
 
 
-class NanoVLASimulator:
+class PicoVLASimulator:
     def __init__(self):
         """Initialize game state and environment layout."""
         self.robot_pos = RobotPosition(0, 0)

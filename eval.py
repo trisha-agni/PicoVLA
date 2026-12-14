@@ -5,14 +5,14 @@ import sys
 import time
 import torch
 # internal imports
-from nano_vla.config import WINDOW_SZ
-from nano_vla.dataset import NanoVLADataset, LANGUAGE_INSTRUCTION
-from nano_vla.environment import NanoVLASimulator
-from nano_vla.model import NanoVLAModel
-from nano_vla.robot_position import ACTION_SPACE
+from pico_vla.config import WINDOW_SZ
+from pico_vla.dataset import PicoVLADataset, LANGUAGE_INSTRUCTION
+from pico_vla.environment import PicoVLASimulator
+from pico_vla.model import PicoVLAModel
+from pico_vla.robot_position import ACTION_SPACE
 
 MAX_STEPS = 30
-MODEL_WEIGHTS_FILE = 'nanovla_checkpoint.pt'
+MODEL_WEIGHTS_FILE = 'picovla_checkpoint.pt'
 # various sleep times
 INTER_STEP_CLOCK_TICK = 60
 INTER_STEP_SLEEP_TIME = 0.3
@@ -47,21 +47,21 @@ def get_model_prediction(model, pixel_values, text_inputs, device):
 
 
 def run_autopilot(max_steps=MAX_STEPS):
-    print("🤖 Booting NanoVLA closed-loop autopilot system...")
+    print("🤖 Booting PicoVLA closed-loop autopilot system...")
 
     # initialize hardware and game window context
     pygame.init()
     screen = pygame.display.set_mode((WINDOW_SZ, WINDOW_SZ))
-    pygame.display.set_caption("NanoVLA Autopilot Eval Mode")
+    pygame.display.set_caption("PicoVLA Autopilot Eval Mode")
 
     # instantiate the simulator
-    sim = NanoVLASimulator()
+    sim = PicoVLASimulator()
 
     # load trained model weights from disk
     device = torch.device('cuda' if torch.cuda.is_available()
                           else 'mps' if torch.backends.mps.is_available()
                           else 'cpu')
-    model = NanoVLAModel()
+    model = PicoVLAModel()
     try:
         # Load and copy weights on CPU before moving the model to MPS.
         checkpoint = torch.load(MODEL_WEIGHTS_FILE, map_location='cpu')
@@ -74,7 +74,7 @@ def run_autopilot(max_steps=MAX_STEPS):
     model.to(device)
     model.eval()  # set nn to explicit eval inference mode
 
-    eval_dataset = NanoVLADataset()
+    eval_dataset = PicoVLADataset()
     img_transform = eval_dataset.img_transform
     tok = eval_dataset.tokenizer
     text_inputs = tok(

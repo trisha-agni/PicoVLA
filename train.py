@@ -4,17 +4,17 @@ from torch.utils.data import DataLoader
 import torch
 import torch.nn as nn
 # internal imports
-from nano_vla.dataset import NanoVLADataset
-from nano_vla.model import NanoVLAModel
+from pico_vla.dataset import PicoVLADataset
+from pico_vla.model import PicoVLAModel
 
 BATCH_SZ = 4
 DEFAULT_LR = 1e-4
 EPOCHS = 5
-WEIGHTS_FILE = 'nanovla_checkpoint.pt'
+WEIGHTS_FILE = 'picovla_checkpoint.pt'
 
 
-def train_nanovla(epochs=EPOCHS, batch_sz=BATCH_SZ, lr=DEFAULT_LR):
-    print("🚀 Initializing NanoVLA Training Pipeline...")
+def train_picovla(epochs=EPOCHS, batch_sz=BATCH_SZ, lr=DEFAULT_LR):
+    print("🚀 Initializing PicoVLA Training Pipeline...")
 
     device = torch.device('cuda' if torch.cuda.is_available()
                           else 'mps' if torch.backends.mps.is_available()
@@ -23,7 +23,7 @@ def train_nanovla(epochs=EPOCHS, batch_sz=BATCH_SZ, lr=DEFAULT_LR):
 
     # instantiate dataset and data loader
     try:
-        dataset = NanoVLADataset()
+        dataset = PicoVLADataset()
         dataloader = DataLoader(dataset, batch_size=batch_sz, shuffle=True)
         print(f'📊 Dataset loaded successfully!'
               f'Total training pairs discovered: {len(dataset)}')
@@ -32,7 +32,7 @@ def train_nanovla(epochs=EPOCHS, batch_sz=BATCH_SZ, lr=DEFAULT_LR):
         return
 
     # instantiate the model and shift it to our compute hardware
-    model = NanoVLAModel()
+    model = PicoVLAModel()
     model.to(device)
     model.train()
 
@@ -70,10 +70,10 @@ def train_nanovla(epochs=EPOCHS, batch_sz=BATCH_SZ, lr=DEFAULT_LR):
         print(f' |- Epoch [{epoch+1:02d}/{epochs}] --> '
               f'Average Imitation Loss: {avg_loss:.4f}')
 
-    print('\n🏆 NanoVLA training complete! Saving model checkpoint parameters...')
+    print('\n🏆 PicoVLA training complete! Saving model checkpoint parameters...')
     torch.save(model.state_dict(), WEIGHTS_FILE)
     print(f"Saved weight securely to '{WEIGHTS_FILE}'")
 
 
 if __name__ == '__main__':
-    train_nanovla(epochs=EPOCHS, batch_sz=BATCH_SZ)
+    train_picovla(epochs=EPOCHS, batch_sz=BATCH_SZ)

@@ -1,10 +1,10 @@
 # external imports
 import pygame
 # internal imports
-from nano_vla.config import GRID_SZ
+from pico_vla.config import GRID_SZ
 
 
-# discretized action space mapping for NanoVLA
+# discretized action space mapping for PicoVLA
 ACTION_SPACE = {
     pygame.K_UP:    {"id": 0, "text": "move_up",    "delta": (0, -1)},
     pygame.K_DOWN:  {"id": 1, "text": "move_down",  "delta": (0, 1)},

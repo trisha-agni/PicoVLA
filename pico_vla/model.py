@@ -3,10 +3,10 @@ from transformers import AutoModel, AutoModelForCausalLM
 import torch
 import torch.nn as nn
 # internal imports
-from nano_vla.config import DEFAULT_MODEL_ID, DEFAULT_VISION_ENCODER
+from pico_vla.config import DEFAULT_MODEL_ID, DEFAULT_VISION_ENCODER
 
 
-class NanoVLAModel(nn.Module):
+class PicoVLAModel(nn.Module):
     def __init__(self):
         super().__init__()
 

@@ -3,9 +3,9 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "nanovla"
+name = "pico-vla"
 version = "0.1.0"
-description = "NanoVLA project."
+description = "PicoVLA project."
 readme = "README.md"
 requires-python = ">=3.14.6"
 dependencies = [
@@ -24,3 +24,6 @@ dev = [
 
 [tool.uv]
 package = true
+
+[tool.setuptools.packages.find]
+include = ["pico_vla*"]
